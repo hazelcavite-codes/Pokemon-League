@@ -1,0 +1,145 @@
+.header-title {
+  background-color: #003a70;
+  height: 80px;
+  text-align: center;
+}
+
+.title {
+  font-family: "Pokemon Solid";
+  margin-top: 10px;
+  font-size: 30px;
+  font-weight: lighter;
+  text-align: center;
+  color: #ffcb05;
+}
+
+.main-content {
+  overflow-x: hidden !important;
+}
+
+.ant-card-head-title {
+  color: white !important;
+  text-align: center;
+}
+
+.card-box-1 {
+  font-family: "Gameboy";
+  margin-left: 100px !important;
+  margin-top: 20px !important;
+  background-color: #353951 !important;
+  border-color: #353951 !important;
+  text-align: center;
+}
+
+.card-1 {
+  background-color: #48a9a6 !important;
+  border-color: #48a9a6 !important;
+  width: 200px;
+  height: 150px;
+  margin-right: 20px !important;
+  border-radius: 20px !important;
+}
+
+.card-2 {
+  background-color: #c1666b !important;
+  border-color: #c1666b !important;
+  width: 200px;
+  height: 150px;
+  margin-right: 20px !important;
+  border-radius: 20px !important;
+}
+
+.card-3 {
+  background-color: #d4b483 !important;
+  border-color: #d4b483 !important;
+  width: 200px;
+  height: 150px;
+  border-radius: 20px !important;
+}
+
+.card-4 {
+  background-color: #6369d1 !important;
+  border-color: #6369d1 !important;
+  width: 200px;
+  height: 150px;
+  margin-right: 20px !important;
+  margin-top: 20px !important;
+  border-radius: 20px !important;
+}
+
+.card-5 {
+  background-color: #9cfc97 !important;
+  border-color: #9cfc97 !important;
+  width: 200px;
+  height: 150px;
+  margin-right: 20px !important;
+  margin-top: 20px !important;
+  border-radius: 20px !important;
+}
+
+.card-6 {
+  background-color: #6cd4ff !important;
+  border-color: #6cd4ff !important;
+  width: 200px;
+  height: 150px;
+  margin-top: 20px !important;
+  border-radius: 20px !important;
+}
+
+.card-box-2 {
+  /* position: fixed !important; */
+  float: left !important;
+  font-family: "Gameboy";
+  width: 700px;
+  margin-left: 100px !important;
+  background-color: #353951 !important;
+  border-color: #353951 !important;
+  text-align: justify;
+}
+
+.card-data {
+  padding-top: 10px !important;
+  padding-left: 100px !important;
+}
+
+.card-box-3 {
+  font-family: "Gameboy";
+  margin-left: 100px !important;
+  margin-top: 20px !important;
+  background-color: #353951 !important;
+  border-color: #353951 !important;
+  text-align: center;
+}
+
+.pokemon-type, .pokemon-weight, .pokemon-height {
+  text-align: justify;
+  margin-left: 50px;
+}
+
+.pokedex-row {
+  background-color: white !important;
+}
+
+.add-btn {
+  font-size: small !important;
+  background-color: #3ac278 !important;
+  float: right;
+  margin-right: 30px !important;
+  border-radius: 10px !important;
+}
+
+.pokemon-img {
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.stats-class, .stats, .type, .name {
+  font-weight: bolder;
+}
+
+.name-content, .type-content, .stats-content, 
+.pokemon-type-content, .pokemon-height-content, 
+.pokemon-weight-content {
+  font-weight: lighter;
+  color: #5d5f61
+}
