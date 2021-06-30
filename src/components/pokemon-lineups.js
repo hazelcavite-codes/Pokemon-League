@@ -16,8 +16,8 @@ function PokemonLineups() {
                     <Col>
                         <Card className='card-1'>
                             <Image
+                                className='lineup-img'
                                 width='auto'
-                                height={100}
                                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/132.svg"
                             />
                         </Card>
@@ -25,17 +25,17 @@ function PokemonLineups() {
                     <Col>
                         <Card className='card-2'>
                             <Image
+                                className='lineup-img'
                                 width='auto'
-                                height={100}
-                                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/132.svg"
+                                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/11.svg"
                             />
                         </Card>
                     </Col>
                     <Col>
                         <Card className='card-3'>
                             <Image
+                                className='lineup-img'
                                 width='auto'
-                                height={100}
                                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/132.svg"
                             />
                         </Card>
@@ -45,8 +45,8 @@ function PokemonLineups() {
                     <Col>
                         <Card className='card-4'>
                             <Image
+                                className='lineup-img'
                                 width='auto'
-                                height={100}
                                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/132.svg"
                             />
                         </Card>
@@ -54,8 +54,8 @@ function PokemonLineups() {
                     <Col>
                         <Card className='card-5'>
                             <Image
+                                className='lineup-img'
                                 width='auto'
-                                height={100}
                                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/132.svg"
                             />
                         </Card>
@@ -63,8 +63,8 @@ function PokemonLineups() {
                     <Col>
                         <Card className='card-6'>
                             <Image
+                                className='lineup-img'
                                 width='auto'
-                                height={100}
                                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/132.svg"
                             />
                         </Card>
