@@ -1,16 +1,16 @@
 .header-title {
-  background-color: #003a70;
   height: 80px;
   text-align: center;
+  background-color: #003a70;
 }
 
 .title {
-  font-family: "Pokemon Solid";
-  margin-top: 10px;
   font-size: 30px;
-  font-weight: lighter;
-  text-align: center;
+  margin-top: 10px;
   color: #ffcb05;
+  text-align: center;
+  font-weight: lighter;
+  font-family: "Pokemon Solid";
 }
 
 .main-content {
@@ -18,83 +18,74 @@
 }
 
 .ant-card-head-title {
-  color: white !important;
   text-align: center;
+  color: white !important;
 }
 
 .card-box-1 {
+  text-align: center;
+  margin-top: 20px !important;
+}
+
+.card-box-1, .card-box-2, .card-box-3 {
   font-family: "Gameboy";
   margin-left: 100px !important;
-  margin-top: 20px !important;
-  background-color: #353951 !important;
   border-color: #353951 !important;
-  text-align: center;
+  background-color: #353951 !important;
+}
+
+.card-1, .card-2, .card-3,
+.card-4, .card-5, .card-6 {
+  width: 200px;
+  height: 150px;
+  border-radius: 20px !important;
+}
+
+.lineup-img {
+  height: 100px !important;
 }
 
 .card-1 {
-  background-color: #48a9a6 !important;
-  border-color: #48a9a6 !important;
-  width: 200px;
-  height: 150px;
   margin-right: 20px !important;
-  border-radius: 20px !important;
+  border-color: #48a9a6 !important;
+  background-color: #48a9a6 !important;
 }
 
 .card-2 {
-  background-color: #c1666b !important;
-  border-color: #c1666b !important;
-  width: 200px;
-  height: 150px;
   margin-right: 20px !important;
-  border-radius: 20px !important;
+  border-color: #c1666b !important;
+  background-color: #c1666b !important;
 }
 
 .card-3 {
-  background-color: #d4b483 !important;
   border-color: #d4b483 !important;
-  width: 200px;
-  height: 150px;
-  border-radius: 20px !important;
+  background-color: #d4b483 !important;
 }
 
 .card-4 {
-  background-color: #6369d1 !important;
-  border-color: #6369d1 !important;
-  width: 200px;
-  height: 150px;
-  margin-right: 20px !important;
   margin-top: 20px !important;
-  border-radius: 20px !important;
+  margin-right: 20px !important;
+  border-color: #6369d1 !important;
+  background-color: #6369d1 !important;
 }
 
 .card-5 {
-  background-color: #9cfc97 !important;
-  border-color: #9cfc97 !important;
-  width: 200px;
-  height: 150px;
-  margin-right: 20px !important;
   margin-top: 20px !important;
-  border-radius: 20px !important;
+  margin-right: 20px !important;
+  border-color: #9cfc97 !important;
+  background-color: #9cfc97 !important;
 }
 
 .card-6 {
-  background-color: #6cd4ff !important;
-  border-color: #6cd4ff !important;
-  width: 200px;
-  height: 150px;
   margin-top: 20px !important;
-  border-radius: 20px !important;
+  border-color: #6cd4ff !important;
+  background-color: #6cd4ff !important;
 }
 
 .card-box-2 {
-  /* position: fixed !important; */
-  float: left !important;
-  font-family: "Gameboy";
   width: 700px;
-  margin-left: 100px !important;
-  background-color: #353951 !important;
-  border-color: #353951 !important;
   text-align: justify;
+  float: left !important;
 }
 
 .card-data {
@@ -103,12 +94,8 @@
 }
 
 .card-box-3 {
-  font-family: "Gameboy";
-  margin-left: 100px !important;
-  margin-top: 20px !important;
-  background-color: #353951 !important;
-  border-color: #353951 !important;
   text-align: center;
+  margin-top: 20px !important;
 }
 
 .pokemon-type, .pokemon-weight, .pokemon-height {
@@ -121,11 +108,11 @@
 }
 
 .add-btn {
-  font-size: small !important;
-  background-color: #3ac278 !important;
   float: right;
+  font-size: small !important;
   margin-right: 30px !important;
   border-radius: 10px !important;
+  background-color: #3ac278 !important;
 }
 
 .pokemon-img {
@@ -139,13 +126,14 @@
   font-size: larger;
 }
 
-.stats-class, .stats, .type, .name {
+.stats-class, .stats,
+.type, .name {
   font-weight: bolder;
 }
 
-.name-content, .type-content, .stats-content, 
-.pokemon-type-content, .pokemon-height-content, 
+.name-content, .type-content, .stats-content,
+.pokemon-type-content, .pokemon-height-content,
 .pokemon-weight-content {
+  color: #5d5f61;
   font-weight: lighter;
-  color: #5d5f61
 }
