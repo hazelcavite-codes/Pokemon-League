@@ -32,23 +32,23 @@ function App() {
     const initialUrl = 'https://pokeapi.co/api/v2/pokemon'
     const [pokedexVal, setPokedexVal] = useState('')
     const [pokemonDataCard, setPokemonDataCard] = useState(
-        {
-            id: '',
-            name: '',
-            type: [],
+        {   // Bulbasaur as default data to be shown
+            id: '1',
+            name: 'bulbasaur',
+            type: ["grass", "poison"],
             body_measures: {
-                weight: '',
-                height: ''
+                weight: '69',
+                height: '7'
             },
             stats: {
-                hp: '',
-                atk: '',
-                def: '',
-                sp_atk: '',
-                sp_def: '',
-                speed: ''
+                hp: '45',
+                atk: '49',
+                def: '49',
+                sp_atk: '65',
+                sp_def: '65',
+                speed: '45'
             },
-            img: ''
+            img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/1.svg'
         }
     )
 
@@ -123,7 +123,6 @@ function App() {
     }
 
     console.log('pokemon datacard', pokemonDataCard)
-    // console.log('pokemon data', pokeData)
 
     return (
         <div className='main-content'>
