@@ -131,6 +131,12 @@
 .pokemon-img {
   margin-top: 50px;
   margin-bottom: 50px;
+  max-height: 200px !important;
+  max-width: 200px !important;
+}
+
+.pokemon-name {
+  font-size: larger;
 }
 
 .stats-class, .stats, .type, .name {

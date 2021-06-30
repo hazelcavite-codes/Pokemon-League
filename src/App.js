@@ -1,16 +1,130 @@
-import './App.css';
-import 'antd/dist/antd.css';
-import 'antd/dist/antd.less'
-import React from 'react';
+import React, {
+    useState,
+    useEffect
+} from 'react'
 import {
     Row,
-    Col
-} from 'antd';
-import PokemonLineups from './components/pokemon-lineups';
-import PokemonData from './components/pokemon-data';
-import Pokedex from './components/pokedex';
+    Col,
+    Card,
+    Image,
+    Input,
+    Button,
+} from 'antd'
+import './App.css'
+import _ from 'lodash'
+import 'antd/dist/antd.css'
+import 'antd/dist/antd.less'
+import { getPokemonData, populatePokemonData } from './services/pokemon'
+import PokemonData from './components/pokemon-data'
+import PokemonLineups from './components/pokemon-lineups'
+
+import {
+    PlusCircleOutlined
+} from '@ant-design/icons';
+
+const { Search } = Input;
 
 function App() {
+    const [pokeData, setPokeData] = useState([])
+    const [nextUrl, setNextUrl] = useState('')
+    const [prevUrl, setPrevUrl] = useState('')
+    const [loading, setLoading] = useState(true)
+    const initialUrl = 'https://pokeapi.co/api/v2/pokemon'
+    const [pokedexVal, setPokedexVal] = useState('')
+    const [pokemonDataCard, setPokemonDataCard] = useState(
+        {
+            id: '',
+            name: '',
+            type: [],
+            body_measures: {
+                weight: '',
+                height: ''
+            },
+            stats: {
+                hp: '',
+                atk: '',
+                def: '',
+                sp_atk: '',
+                sp_def: '',
+                speed: ''
+            },
+            img: ''
+        }
+    )
+
+    useEffect(() => {
+        async function fetchData() {
+            let response = await getPokemonData(initialUrl)
+            setNextUrl(response.next)
+            setPrevUrl(response.previous)
+            await populatePokemon(response.results)
+            setLoading(false)
+        }
+        fetchData()
+    }, [])
+
+    const populatePokemon = async (data) => {
+        let pokemonData = await Promise.all(
+            data.map(async pokemon => {
+                let pokemonRecord = await populatePokemonData(pokemon.url)
+                return pokemonRecord
+            }))
+        setPokeData(pokemonData)
+        
+    }
+
+    console.log('pokeData', pokeData)
+
+    const onSearch = (value) => {
+        _.lowerCase(value)
+        let pokeVal = value
+        pokeData.map((items) => {
+            let typesArr = []
+            if (items.name === pokeVal) {
+                items.types.map((val) => {
+                    typesArr.push(val.type.name)
+                })
+                setPokemonCard(items, typesArr)
+            } else {
+                console.log('pokemon not found')
+            }
+        })
+    }
+
+    const setPokemonCard = (items, typesArr) => {
+
+        console.log(typesArr)
+        console.log('items', items)
+        setPokemonDataCard(
+            {
+                id: items.id,
+                name: items.name,
+                type: typesArr,
+                body_measures: {
+                    weight: items.weight,
+                    height: items.height
+                },
+                stats: {
+                    hp: items.stats[0].base_stat,
+                    atk: items.stats[1].base_stat,
+                    def: items.stats[2].base_stat,
+                    sp_atk: items.stats[3].base_stat,
+                    sp_def: items.stats[4].base_stat,
+                    speed: items.stats[5].base_stat
+                },
+                img: items.sprites.other.dream_world.front_default
+            }
+        )
+    }
+
+    const tokenizeTypes = (typeArr) => {
+        let joinedTypes = typeArr.join(', ')
+        return joinedTypes
+    }
+
+    console.log('pokemon datacard', pokemonDataCard)
+    // console.log('pokemon data', pokeData)
+
     return (
         <div className='main-content'>
             <Row className='header-title' align='middle' justify='center'>
@@ -29,7 +143,57 @@ function App() {
                 </Col>
                 <Col flex='auto'>
                     <Row>
-                        <Pokedex />
+                        <Card className='card-box-3' title='Pokedex'>
+                            <Row>
+                                <Card style={{ borderRadius: 20, height: 700 }}>
+                                    <Search
+                                        placeholder='Enter pokemon name'
+                                        onSearch={onSearch}
+                                        allowClear={true}
+                                        style={{ width: 600, marginTop: 30 }}
+                                    >
+                                    </Search>
+                                    <br /><br /><br />
+                                    <p className='pokemon-name'>{`#${pokemonDataCard.id || ''} ${pokemonDataCard.name || ''}`}</p>
+                                    <span className='pokemon-span-img'>
+                                        <Image
+                                            className='pokemon-img'
+                                            src={pokemonDataCard.img || ''}
+                                        />
+                                    </span>
+                                    <br />
+                                    <Row gutter={22}>
+                                        <Col span={12} className='pokemon-type'>
+                                            <span>Type: </span>
+                                            <span className='pokemon-type-content'>
+                                                {tokenizeTypes(pokemonDataCard.type)}
+                                            </span>
+                                        </Col>
+                                    </Row>
+                                    <Row gutter={22}>
+                                        <Col span={12} className='pokemon-weight'>
+                                            <span>Weight: </span>
+                                            <span className='pokemon-weight-content'>
+                                                {pokemonDataCard.body_measures.weight || ''}
+                                            </span>
+                                        </Col>
+                                    </Row>
+                                    <Row gutter={22}>
+                                        <Col span={12} className='pokemon-height'>
+                                            <span>Height: </span>
+                                            <span className='pokemon-height-content'>
+                                                {pokemonDataCard.body_measures.height || ''}
+                                            </span>
+                                        </Col>
+                                    </Row>
+                                    <br /><br />
+                                    <Button className='add-btn' icon={<PlusCircleOutlined />} size='large'>
+                                        Add
+                                    </Button>
+                                    <br /><br />
+                                </Card>
+                            </Row>
+                        </Card>
                     </Row>
                 </Col>
             </Row>
