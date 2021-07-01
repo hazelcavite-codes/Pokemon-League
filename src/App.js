@@ -29,28 +29,51 @@ function App() {
     const [nextUrl, setNextUrl] = useState('')
     const [prevUrl, setPrevUrl] = useState('')
     const [loading, setLoading] = useState(true)
-    const initialUrl = 'https://pokeapi.co/api/v2/pokemon'
+    const initialUrl = 'https://pokeapi.co/api/v2/pokemon/'
     const [pokedexVal, setPokedexVal] = useState('')
+    const [addBtnFlag, setAddBtnFlag] = useState(false)
+    const [addBtnCtr, setAddBtnCtr] = useState(0)
+    const [lineupData, setLineupData] = useState([])
+    const [lineupSize, setLineUpSize] = useState(0)
     const [pokemonDataCard, setPokemonDataCard] = useState(
         {   // Bulbasaur as default data to be shown
-            id: '1',
-            name: 'bulbasaur',
-            type: ["grass", "poison"],
+            id: '',
+            name: '',
+            type: [],
             body_measures: {
-                weight: '69',
-                height: '7'
+                weight: '',
+                height: ''
             },
             stats: {
-                hp: '45',
-                atk: '49',
-                def: '49',
-                sp_atk: '65',
-                sp_def: '65',
-                speed: '45'
+                hp: '',
+                atk: '',
+                def: '',
+                sp_atk: '',
+                sp_def: '',
+                speed: ''
             },
-            img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/1.svg'
+            img: ''
         }
     )
+
+    const defaultPokedexData = {
+        id: '1',
+        name: 'bulbasaur',
+        type: ["grass", "poison"],
+        body_measures: {
+            weight: '69',
+            height: '7'
+        },
+        stats: {
+            hp: '45',
+            atk: '49',
+            def: '49',
+            sp_atk: '65',
+            sp_def: '65',
+            speed: '45'
+        },
+        img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/1.svg'
+    }
 
     useEffect(() => {
         async function fetchData() {
@@ -63,6 +86,15 @@ function App() {
         fetchData()
     }, [])
 
+    useEffect(() => {
+        addBtnClicked()
+    }, [])
+
+    
+    useEffect(() => {
+
+    }, [lineupData])
+
     const populatePokemon = async (data) => {
         let pokemonData = await Promise.all(
             data.map(async pokemon => {
@@ -70,7 +102,7 @@ function App() {
                 return pokemonRecord
             }))
         setPokeData(pokemonData)
-        
+
     }
 
     console.log('pokeData', pokeData)
@@ -122,7 +154,39 @@ function App() {
         return joinedTypes
     }
 
+    const addBtnClicked = () => {
+        setAddBtnFlag(true)
+        getLineupDataSize()
+        addPokemon()
+    }
+
+    const addBtnClickFalse = () => {
+        setAddBtnFlag(false)
+    }
+
+    const addPokemon = () => {
+
+        let tempArr = lineupData
+
+        if (addBtnFlag === true) {
+            if (pokemonDataCard.id !== '' && lineupSize <= 6) {
+                tempArr.push(pokemonDataCard)
+            } else {
+                tempArr.push(defaultPokedexData)
+            }
+            setLineupData(tempArr)
+            addBtnClickFalse()
+        }
+    }
+
+    const getLineupDataSize = () => {
+        setLineUpSize(_.indexOf(lineupData, _.last(lineupData)) + 1)
+    }
+
     console.log('pokemon datacard', pokemonDataCard)
+    console.log('lineupData', lineupData)
+    console.log('addBtnCtr', addBtnCtr)
+    console.log('lineupData.size ', lineupSize)
 
     return (
         <div className='main-content'>
@@ -133,7 +197,10 @@ function App() {
                 <Col flex='800px'>
                     <Row>
                         <Col>
-                            <PokemonLineups />
+                            <PokemonLineups 
+                                lineupData={lineupData}
+                                lineupSize={lineupSize}
+                            />
                         </Col>
                     </Row>
                     <Row>
@@ -153,11 +220,13 @@ function App() {
                                     >
                                     </Search>
                                     <br /><br /><br />
-                                    <p className='pokemon-name'>{`#${pokemonDataCard.id || ''} ${pokemonDataCard.name || ''}`}</p>
+                                    <p className='pokemon-name'>{
+                                        `#${pokemonDataCard.id || defaultPokedexData.id} ${pokemonDataCard.name || defaultPokedexData.name}`}
+                                    </p>
                                     <span className='pokemon-span-img'>
                                         <Image
                                             className='pokemon-img'
-                                            src={pokemonDataCard.img || ''}
+                                            src={pokemonDataCard.img || defaultPokedexData.img}
                                         />
                                     </span>
                                     <br />
@@ -165,7 +234,7 @@ function App() {
                                         <Col span={12} className='pokemon-type'>
                                             <span>Type: </span>
                                             <span className='pokemon-type-content'>
-                                                {tokenizeTypes(pokemonDataCard.type)}
+                                                {tokenizeTypes(pokemonDataCard.type) || tokenizeTypes(defaultPokedexData.type)}
                                             </span>
                                         </Col>
                                     </Row>
@@ -173,7 +242,7 @@ function App() {
                                         <Col span={12} className='pokemon-weight'>
                                             <span>Weight: </span>
                                             <span className='pokemon-weight-content'>
-                                                {pokemonDataCard.body_measures.weight || ''}
+                                                {pokemonDataCard.body_measures.weight || defaultPokedexData.body_measures.weight}
                                             </span>
                                         </Col>
                                     </Row>
@@ -181,12 +250,17 @@ function App() {
                                         <Col span={12} className='pokemon-height'>
                                             <span>Height: </span>
                                             <span className='pokemon-height-content'>
-                                                {pokemonDataCard.body_measures.height || ''}
+                                                {pokemonDataCard.body_measures.height || defaultPokedexData.body_measures.height}
                                             </span>
                                         </Col>
                                     </Row>
                                     <br /><br />
-                                    <Button className='add-btn' icon={<PlusCircleOutlined />} size='large'>
+                                    <Button
+                                        className='add-btn'
+                                        icon={<PlusCircleOutlined />}
+                                        size='large'
+                                        onClick={addBtnClicked}
+                                    >
                                         Add
                                     </Button>
                                     <br /><br />
