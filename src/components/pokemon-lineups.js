@@ -14,15 +14,12 @@ import Peach from '../img/peach.png'
 import Purple from '../img/purple.png'
 import Green from '../img/green.png'
 import Blue from '../img/blue.png'
-import { reduce } from 'async';
 
 
 function PokemonLineups(props) {
 
-    const { lineupData, lineupSize } = props
-
-    console.log('pokemon-lineup lineupData', lineupData)
-
+    const { lineupData } = props
+    
     return (
         <Fragment>
             <Card className='card-box-1' title='Pokemon Lineup'>
