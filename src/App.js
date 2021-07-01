@@ -9,6 +9,7 @@ import {
     Image,
     Input,
     Button,
+    Modal,
 } from 'antd'
 import './App.css'
 import _ from 'lodash'
@@ -30,11 +31,11 @@ function App() {
     const [prevUrl, setPrevUrl] = useState('')
     const [loading, setLoading] = useState(true)
     const initialUrl = 'https://pokeapi.co/api/v2/pokemon/'
-    const [pokedexVal, setPokedexVal] = useState('')
     const [addBtnFlag, setAddBtnFlag] = useState(false)
-    const [addBtnCtr, setAddBtnCtr] = useState(0)
     const [lineupData, setLineupData] = useState([])
     const [lineupSize, setLineUpSize] = useState(0)
+    const [selectPokemon, setSelectPokemon] = useState(null)
+    const [pokedexModal, setPokedexModal] = useState(false)
     const [pokemonDataCard, setPokemonDataCard] = useState(
         {   // Bulbasaur as default data to be shown
             id: '',
@@ -90,10 +91,10 @@ function App() {
         addBtnClicked()
     }, [])
 
-    
-    useEffect(() => {
 
-    }, [lineupData])
+    useEffect(() => {
+    }, [lineupData, pokedexModal])
+
 
     const populatePokemon = async (data) => {
         let pokemonData = await Promise.all(
@@ -102,11 +103,9 @@ function App() {
                 return pokemonRecord
             }))
         setPokeData(pokemonData)
-
     }
 
-    console.log('pokeData', pokeData)
-
+    let hasPokeData = false;
     const onSearch = (value) => {
         _.lowerCase(value)
         let pokeVal = value
@@ -116,17 +115,14 @@ function App() {
                 items.types.map((val) => {
                     typesArr.push(val.type.name)
                 })
-                setPokemonCard(items, typesArr)
-            } else {
-                console.log('pokemon not found')
+                setPokemonCard(items, typesArr);
+                hasPokeData = true;
             }
         })
+        setPokedexModal(!hasPokeData);
     }
 
     const setPokemonCard = (items, typesArr) => {
-
-        console.log(typesArr)
-        console.log('items', items)
         setPokemonDataCard(
             {
                 id: items.id,
@@ -179,25 +175,33 @@ function App() {
         }
     }
 
+    const hideModal = () => {
+        setPokedexModal(false)
+    }
+
     const getLineupDataSize = () => {
         setLineUpSize(_.indexOf(lineupData, _.last(lineupData)) + 1)
     }
-
-    console.log('pokemon datacard', pokemonDataCard)
-    console.log('lineupData', lineupData)
-    console.log('addBtnCtr', addBtnCtr)
-    console.log('lineupData.size ', lineupSize)
 
     return (
         <div className='main-content'>
             <Row className='header-title' align='middle' justify='center'>
                 <p className='title'>Pokemon League</p>
             </Row>
+            <Modal
+                title='Oops!'
+                centered
+                visible={pokedexModal}
+                onOk={hideModal}
+                okText="OK"
+            >
+                <p>Sorry! Pokemon does not exist.</p>
+            </Modal>
             <Row gutter={{ xs: 8, sm: 16, md: 24, lg: 32 }}>
                 <Col flex='800px'>
                     <Row>
                         <Col>
-                            <PokemonLineups 
+                            <PokemonLineups
                                 lineupData={lineupData}
                                 lineupSize={lineupSize}
                             />

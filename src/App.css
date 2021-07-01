@@ -138,3 +138,11 @@
   color: #5d5f61;
   font-weight: lighter;
 }
+
+.card-data {
+  padding-left: 0px !important;
+}
+
+.div-data {
+  padding-left: 30px;
+}
