@@ -37,7 +37,7 @@
 .card-1, .card-2, .card-3,
 .card-4, .card-5, .card-6 {
   width: 200px;
-  height: 150px;
+  height: 150px !important;
   border-radius: 20px !important;
 }
 

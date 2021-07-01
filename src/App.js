@@ -16,7 +16,6 @@ import _ from 'lodash'
 import 'antd/dist/antd.css'
 import 'antd/dist/antd.less'
 import { getPokemonData, populatePokemonData } from './services/pokemon'
-import PokemonData from './components/pokemon-data'
 import PokemonLineups from './components/pokemon-lineups'
 
 import {
@@ -34,7 +33,6 @@ function App() {
     const [addBtnFlag, setAddBtnFlag] = useState(false)
     const [lineupData, setLineupData] = useState([])
     const [lineupSize, setLineUpSize] = useState(0)
-    const [selectPokemon, setSelectPokemon] = useState(null)
     const [pokedexModal, setPokedexModal] = useState(false)
     const [pokemonDataCard, setPokemonDataCard] = useState(
         {   // Bulbasaur as default data to be shown
@@ -199,17 +197,10 @@ function App() {
             </Modal>
             <Row gutter={{ xs: 8, sm: 16, md: 24, lg: 32 }}>
                 <Col flex='800px'>
-                    <Row>
-                        <Col>
-                            <PokemonLineups
-                                lineupData={lineupData}
-                                lineupSize={lineupSize}
-                            />
-                        </Col>
-                    </Row>
-                    <Row>
-                        <PokemonData />
-                    </Row>
+                    <PokemonLineups
+                        lineupData={lineupData}
+                        lineupSize={lineupSize}
+                    />
                 </Col>
                 <Col flex='auto'>
                     <Row>
